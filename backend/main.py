@@ -1,0 +1,29 @@
+from app.routes.places import router as places_router
+from fastapi import FastAPI
+from app.routes.health import router as health_router
+from app.routes.letters import router as letters_router
+from app.routes.date import router as dates_router
+
+app = FastAPI(
+    title="Heartly API",
+    description="AI-powered Love Letter Writer and Date Organizer",
+    version="1.0.0"
+)
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "Welcome to Heartly!",
+        "status": "Backend is running successfully"
+    }
+
+
+app.include_router(health_router, prefix="/api")
+app.include_router(letters_router, prefix="/api/letters", tags=["Letters"])
+app.include_router(dates_router, prefix="/api/dates", tags=["Date Planner"])
+app.include_router(
+    places_router,
+    prefix="/api/places",
+    tags=["Places"]
+)
