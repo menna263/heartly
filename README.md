@@ -43,7 +43,7 @@ Heartly/
 
 ## Project Status
 
-Currently in the initial development and planning phase.
+Currently in the finalizing phase.
 
 ## Project Goal
 
