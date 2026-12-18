@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 
 function LetterGenerator() {
@@ -16,9 +17,23 @@ function LetterGenerator() {
   async function handleSubmit(event) {
     event.preventDefault()
 
+    // Validate that text fields are not empty or spaces
+    if (
+      !interests.trim() ||
+      !occasion.trim() ||
+      !personality.trim() ||
+      !relationship.trim() ||
+      !personalMessage.trim() ||
+      !tone
+    ) {
+      setError('Please complete all fields before generating your letter.')
+      return
+    }
+
     setLoading(true)
     setError('')
     setLetter('')
+    setCopyMessage('')
 
     try {
       const response = await fetch(
@@ -29,29 +44,50 @@ function LetterGenerator() {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            interests,
-            occasion,
+            interests: interests.trim(),
+            occasion: occasion.trim(),
             tone,
-            personality,
-            relationship,
-            personal_message: personalMessage
+            personality: personality.trim(),
+            relationship: relationship.trim(),
+            personal_message: personalMessage.trim()
           })
         }
       )
 
       if (!response.ok) {
-        throw new Error('Could not generate your letter.')
+        throw new Error(
+          `The server returned an error (${response.status}). Please try again.`
+        )
       }
 
       const data = await response.json()
 
+      if (!data.letter || typeof data.letter !== 'string') {
+        throw new Error('The AI did not return a valid letter. Please try again.')
+      }
+
       setLetter(data.letter)
 
     } catch (error) {
-      setError(error.message)
+      if (error instanceof TypeError) {
+        setError(
+          'Unable to connect to the server. Please check that your backend is running.'
+        )
+      } else {
+        setError(error.message)
+      }
 
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(letter)
+      setCopyMessage('Letter copied successfully!')
+    } catch {
+      setCopyMessage('Could not copy the letter. Please copy it manually.')
     }
   }
 
@@ -124,33 +160,36 @@ function LetterGenerator() {
         />
 
         <button type="submit" disabled={loading}>
-          {loading ? 'Generating...' : 'Generate My Letter'}
+          {loading ? 'Generating your letter...' : 'Generate My Letter'}
         </button>
 
       </form>
 
+      {loading && (
+        <p className="loading-message">
+          Please wait while AI creates your personalized letter...
+        </p>
+      )}
+
       {error && (
-        <p className="error-message">{error}</p>
+        <p className="error-message" role="alert">
+          {error}
+        </p>
       )}
 
       {letter && (
         <div className="generated-letter">
           <h3>Your Generated Letter</h3>
+
           <p>{letter}</p>
-          <button
-      type="button"
-      onClick={async () => {
-  try {
-    await navigator.clipboard.writeText(letter)
-    setCopyMessage('Letter copied successfully!')
-  } catch {
-    setCopyMessage('Could not copy the letter.')
-  }
-}}
-    >
-      Copy Letter
-    </button>
-    {copyMessage && <p>{copyMessage}</p>}
+
+          <button type="button" onClick={handleCopy}>
+            Copy Letter
+          </button>
+
+          {copyMessage && (
+            <p role="status">{copyMessage}</p>
+          )}
         </div>
       )}
 

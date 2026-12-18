@@ -7,7 +7,6 @@ function App() {
   return (
     <div className="app">
 
-      {/* Navigation bar */}
       <nav className="navbar">
         <h2 className="logo">Heartly<span>♥</span></h2>
 
@@ -18,7 +17,6 @@ function App() {
         </div>
       </nav>
 
-      {/* Hero section */}
       <section className="hero-section" id="home">
         <p className="tagline">MAKE EVERY MOMENT SPECIAL</p>
 
@@ -43,10 +41,8 @@ function App() {
           </a>
         </div>
       </section>
-      
 
-      {/* Features section */}
-      <section className="features" id="letters">
+      <section className="features" id="features">
         <div className="feature-card">
           <h2>Love Letters</h2>
           <p>
@@ -55,7 +51,7 @@ function App() {
           </p>
         </div>
 
-        <div className="feature-card" id="dates">
+        <div className="feature-card">
           <h2>Date Planner</h2>
           <p>
             Discover creative date ideas and nearby places
@@ -63,8 +59,14 @@ function App() {
           </p>
         </div>
       </section>
-      <LetterGenerator />
-      <DatePlanner />
+
+      <div id="letters">
+        <LetterGenerator />
+      </div>
+
+      <div id="dates">
+        <DatePlanner />
+      </div>
 
     </div>
   )
