@@ -164,38 +164,94 @@ body {
 }
 
 /* Responsive design */
+
 @media (max-width: 700px) {
   .navbar {
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
+    padding: 18px;
   }
 
   .nav-links {
-    gap: 18px;
+    gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
   }
 
   .hero-section {
-    padding: 75px 20px;
+    padding: 60px 20px;
   }
 
   .hero-section h1 {
-    font-size: 38px;
+    font-size: 34px;
   }
 
   .hero-description {
     font-size: 15px;
   }
 
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
   .features {
-    padding: 45px 20px;
+    padding: 35px 20px;
+    grid-template-columns: 1fr;
   }
 
   .feature-card {
     width: 100%;
+    box-sizing: border-box;
+  }
+
+  .letter-section,
+  .date-section {
+    padding: 50px 15px;
+  }
+
+  .letter-section h2,
+  .date-section h2 {
+    font-size: 26px;
+  }
+
+  .letter-form,
+  .date-form {
+    width: 100%;
+    padding: 22px;
+    box-sizing: border-box;
+  }
+
+  .letter-form input,
+  .letter-form select,
+  .letter-form textarea,
+  .date-form input,
+  .date-form select,
+  .date-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .date-results {
+    padding: 22px;
+    margin-top: 30px;
+  }
+
+  .date-results h3 {
+    font-size: 21px;
+  }
+
+  .place-card {
+    padding: 18px;
+  }
+
+  .generated-letter {
+    padding: 20px;
+    overflow-wrap: anywhere;
   }
 }
+
 
 /* Love letter generator */
 .letter-section {
@@ -378,22 +434,47 @@ body {
 }
 
 .place-card {
-  padding: 20px;
-  margin-top: 15px;
+  padding: 22px;
+  margin-top: 16px;
   border: 1px solid #f0dce2;
-  border-radius: 10px;
-  background-color: #fffaf7;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf7, #fff3f6);
+  box-shadow: 0 4px 12px rgba(123, 38, 63, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(123, 38, 63, 0.12);
 }
 
 .place-card h4 {
   color: #7b263f;
-  font-size: 18px;
-  margin-bottom: 10px;
+  font-size: 19px;
+  margin-bottom: 12px;
 }
 
 .place-card p {
   color: #765c63;
-  margin-top: 5px;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.place-card a {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  background-color: #7b263f;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.place-card a:hover {
+  background-color: #a33c5b;
 }
 
 .error-message {

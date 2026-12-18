@@ -10,6 +10,8 @@ function DatePlanner() {
   const [category, setCategory] = useState('cafes')
 
   const [datePlan, setDatePlan] = useState('')
+  const [copyMessage, setCopyMessage] = useState('')
+  
   const [places, setPlaces] = useState([])
   const [placesError, setPlacesError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -141,6 +143,22 @@ if (!response.ok) {
           <h3>Your AI Date Plan</h3>
           <p>{datePlan}</p>
 
+          <button
+      type="button"
+      onClick={async () => {
+  try {
+    await navigator.clipboard.writeText(datePlan)
+    setCopyMessage('Date plan copied successfully!')
+  } catch {
+    setCopyMessage('Could not copy the date plan.')
+  }
+}}
+      
+    >
+      Copy Date Plan
+    </button>
+    {copyMessage && <p>{copyMessage}</p>}
+
           <h3>Nearby Places</h3>
           {placesError && (
   <p className="error-message">{placesError}</p>
@@ -148,16 +166,21 @@ if (!response.ok) {
 
           {places.length > 0 ? (
             places.map((place, index) => (
-              <div className="place-card" key={index}>
-                <h4>{place.name}</h4>
-                <p>Category: {place.category}</p>
-                <p>
-                  Latitude: {place.latitude}
-                </p>
-                <p>
-                  Longitude: {place.longitude}
-                </p>
-              </div>
+              
+  <div className="place-card" key={index}>
+  <h4>{place.name}</h4>
+
+  <p>Category: {place.category}</p>
+
+  <a
+    href={`https://www.openstreetmap.org/?mlat=${place.latitude}&mlon=${place.longitude}#map=17/${place.latitude}/${place.longitude}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View on Map
+  </a>
+</div>
+
             ))
           ) : (
             <p>No nearby places were found.</p>

@@ -9,6 +9,7 @@ function LetterGenerator() {
   const [personalMessage, setPersonalMessage] = useState('')
 
   const [letter, setLetter] = useState('')
+  const [copyMessage, setCopyMessage] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -136,6 +137,20 @@ function LetterGenerator() {
         <div className="generated-letter">
           <h3>Your Generated Letter</h3>
           <p>{letter}</p>
+          <button
+      type="button"
+      onClick={async () => {
+  try {
+    await navigator.clipboard.writeText(letter)
+    setCopyMessage('Letter copied successfully!')
+  } catch {
+    setCopyMessage('Could not copy the letter.')
+  }
+}}
+    >
+      Copy Letter
+    </button>
+    {copyMessage && <p>{copyMessage}</p>}
         </div>
       )}
 
