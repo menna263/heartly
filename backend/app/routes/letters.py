@@ -110,3 +110,31 @@ def get_letter_history(
             for item in letters
         ]
     }
+@router.delete("/{letter_id}")
+def delete_letter(
+    letter_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    letter = (
+        db.query(Letter)
+        .filter(
+            Letter.id == letter_id,
+            Letter.user_id == current_user.id
+        )
+        .first()
+    )
+
+    if not letter:
+        raise HTTPException(
+            status_code=404,
+            detail="Letter not found."
+        )
+
+    db.delete(letter)
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Letter deleted successfully."
+    }

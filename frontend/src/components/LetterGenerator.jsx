@@ -1,7 +1,9 @@
 
 import { useState } from 'react'
+import { useAuth } from '../context/authcontext'
 
 function LetterGenerator() {
+  const { token, isAuthenticated } = useAuth()
   const [interests, setInterests] = useState('')
   const [occasion, setOccasion] = useState('')
   const [tone, setTone] = useState('')
@@ -40,9 +42,12 @@ function LetterGenerator() {
         'http://127.0.0.1:8000/api/letters/generate',
         {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
+         headers: {
+  'Content-Type': 'application/json',
+  ...(token && {
+    Authorization: `Bearer ${token}`
+  })
+},
           body: JSON.stringify({
             interests: interests.trim(),
             occasion: occasion.trim(),

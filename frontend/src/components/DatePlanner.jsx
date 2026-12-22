@@ -1,7 +1,9 @@
 
 import { useState } from 'react'
+import { useAuth } from '../context/authcontext'
 
 function DatePlanner() {
+  const { token, isAuthenticated } = useAuth()
   const [location, setLocation] = useState('')
   const [budget, setBudget] = useState('')
   const [interests, setInterests] = useState('')
@@ -31,8 +33,11 @@ function DatePlanner() {
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
-          },
+  'Content-Type': 'application/json',
+  ...(token && {
+    Authorization: `Bearer ${token}`
+  })
+},
           body: JSON.stringify({
             location,
             budget,

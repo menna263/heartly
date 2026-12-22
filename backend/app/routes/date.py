@@ -1,8 +1,9 @@
-
 from app.services.places_service import find_nearby_places
 from app.services.date_service import generate_date_plan
 from app.database import get_db
 from app.models.date_plan import DatePlan
+from app.models.user import User
+from app.dependencies.auth_dependencies import get_current_user
 
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
@@ -30,6 +31,7 @@ def save_date_plan(
     db: Session,
     request: DateRequest,
     date_plan: str,
+    user_id: int,
     category=None,
     places=None,
     places_error=None
@@ -43,7 +45,8 @@ def save_date_plan(
         category=category,
         generated_plan=date_plan,
         places=places,
-        places_error=places_error
+        places_error=places_error,
+        user_id=user_id
     )
 
     db.add(new_plan)
@@ -53,10 +56,12 @@ def save_date_plan(
     return new_plan
 
 
+# Generate a basic date plan
 @router.post("/plan")
 def create_date_plan(
     request: DateRequest,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     prompt = f"""
     Create a personalized date plan using these details.
@@ -90,7 +95,8 @@ def create_date_plan(
         saved_plan = save_date_plan(
             db=db,
             request=request,
-            date_plan=date_plan
+            date_plan=date_plan,
+            user_id=current_user.id
         )
 
         return {
@@ -108,10 +114,12 @@ def create_date_plan(
         )
 
 
+# Generate a date plan with nearby places
 @router.post("/complete-plan")
 def create_complete_date_plan(
     request: CompleteDateRequest,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
     # Step 1: Generate the AI date plan
@@ -166,6 +174,7 @@ def create_complete_date_plan(
             db=db,
             request=request,
             date_plan=date_plan,
+            user_id=current_user.id,
             category=request.category,
             places=places,
             places_error=places_error
@@ -190,13 +199,15 @@ def create_complete_date_plan(
     }
 
 
-# Retrieve saved date plans
+# Retrieve only the logged-in user's saved date plans
 @router.get("/history")
 def get_date_history(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     plans = (
         db.query(DatePlan)
+        .filter(DatePlan.user_id == current_user.id)
         .order_by(DatePlan.created_at.desc())
         .all()
     )
@@ -219,4 +230,32 @@ def get_date_history(
             }
             for item in plans
         ]
+    }
+@router.delete("/{plan_id}")
+def delete_date_plan(
+    plan_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    date_plan = (
+        db.query(DatePlan)
+        .filter(
+            DatePlan.id == plan_id,
+            DatePlan.user_id == current_user.id
+        )
+        .first()
+    )
+
+    if not date_plan:
+        raise HTTPException(
+            status_code=404,
+            detail="Date plan not found."
+        )
+
+    db.delete(date_plan)
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Date plan deleted successfully."
     }
