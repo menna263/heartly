@@ -1,5 +1,5 @@
 
-import { Link, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/authcontext'
 
 function Navbar() {
@@ -13,26 +13,24 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="logo">
+      <NavLink to="/" className="logo">
         Heartly<span>♥</span>
-      </Link>
+      </NavLink>
 
       <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/letters">Love Letters</Link>
-        <Link to="/dates">Date Planner</Link>
-        <Link to="/history">My History</Link>
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/letters">Love Letters</NavLink>
+        <NavLink to="/dates">Date Planner</NavLink>
+        <NavLink to="/history">My History</NavLink>
       </div>
 
       <div className="auth-nav">
         {isAuthenticated ? (
-          <button onClick={handleLogout}>
-            Log Out
-          </button>
+          <button onClick={handleLogout}>Log Out</button>
         ) : (
           <>
-            <Link to="/login">Log In</Link>
-            <Link to="/register">Register</Link>
+            <NavLink to="/login">Log In</NavLink>
+            <NavLink to="/register">Register</NavLink>
           </>
         )}
       </div>
@@ -41,3 +39,4 @@ function Navbar() {
 }
 
 export default Navbar
+

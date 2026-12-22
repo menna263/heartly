@@ -4,6 +4,7 @@ import { useAuth } from '../context/authcontext'
 
 function LetterGenerator() {
   const { token, isAuthenticated } = useAuth()
+
   const [interests, setInterests] = useState('')
   const [occasion, setOccasion] = useState('')
   const [tone, setTone] = useState('')
@@ -19,7 +20,11 @@ function LetterGenerator() {
   async function handleSubmit(event) {
     event.preventDefault()
 
-    // Validate that text fields are not empty or spaces
+    if (!isAuthenticated || !token) {
+      setError('Please log in before generating a letter.')
+      return
+    }
+
     if (
       !interests.trim() ||
       !occasion.trim() ||
@@ -42,12 +47,10 @@ function LetterGenerator() {
         'http://127.0.0.1:8000/api/letters/generate',
         {
           method: 'POST',
-         headers: {
-  'Content-Type': 'application/json',
-  ...(token && {
-    Authorization: `Bearer ${token}`
-  })
-},
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
           body: JSON.stringify({
             interests: interests.trim(),
             occasion: occasion.trim(),
@@ -58,6 +61,10 @@ function LetterGenerator() {
           })
         }
       )
+
+      if (response.status === 401) {
+        throw new Error('Your session has expired. Please log in again.')
+      }
 
       if (!response.ok) {
         throw new Error(
@@ -81,7 +88,6 @@ function LetterGenerator() {
       } else {
         setError(error.message)
       }
-
     } finally {
       setLoading(false)
     }
@@ -114,6 +120,7 @@ function LetterGenerator() {
           value={interests}
           onChange={(e) => setInterests(e.target.value)}
           placeholder="e.g. music, reading, nature"
+          disabled={loading}
           required
         />
 
@@ -123,6 +130,7 @@ function LetterGenerator() {
           value={occasion}
           onChange={(e) => setOccasion(e.target.value)}
           placeholder="e.g. Birthday, anniversary"
+          disabled={loading}
           required
         />
 
@@ -130,6 +138,7 @@ function LetterGenerator() {
         <select
           value={tone}
           onChange={(e) => setTone(e.target.value)}
+          disabled={loading}
           required
         >
           <option value="">Select a tone</option>
@@ -144,6 +153,7 @@ function LetterGenerator() {
           value={personality}
           onChange={(e) => setPersonality(e.target.value)}
           placeholder="Describe their personality..."
+          disabled={loading}
           required
         />
 
@@ -153,6 +163,7 @@ function LetterGenerator() {
           value={relationship}
           onChange={(e) => setRelationship(e.target.value)}
           placeholder="e.g. Friend, family member"
+          disabled={loading}
           required
         />
 
@@ -161,6 +172,7 @@ function LetterGenerator() {
           value={personalMessage}
           onChange={(e) => setPersonalMessage(e.target.value)}
           placeholder="Write your personal message..."
+          disabled={loading}
           required
         />
 
@@ -171,8 +183,8 @@ function LetterGenerator() {
       </form>
 
       {loading && (
-        <p className="loading-message">
-          Please wait while AI creates your personalized letter...
+        <p className="loading-message" role="status">
+          Please wait while Heartly creates your personalized letter...
         </p>
       )}
 
@@ -203,3 +215,4 @@ function LetterGenerator() {
 }
 
 export default LetterGenerator
+

@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import Navbar from '../components/navbar'
 
@@ -6,6 +7,7 @@ function Home() {
     <div className="app">
       <Navbar />
 
+      {/* Hero Section */}
       <section className="hero-section" id="home">
         <p className="tagline">MAKE EVERY MOMENT SPECIAL</p>
 
@@ -31,6 +33,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Features Section */}
       <section className="features" id="features">
         <div className="feature-card">
           <h2>Love Letters</h2>
@@ -54,6 +57,65 @@ function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Professional Footer */}
+      <footer className="site-footer">
+
+        <div className="footer-main">
+
+          <div className="footer-brand">
+            <Link to="/" className="footer-logo">
+              Heartly<span>♥</span>
+            </Link>
+
+            <p>
+              Thoughtful words. Meaningful moments.
+              <br />
+              Making every moment more special with AI.
+            </p>
+          </div>
+
+          <div className="footer-column">
+            <h3>Quick Links</h3>
+            <Link to="/">Home</Link>
+            <Link to="/letters">Love Letters</Link>
+            <Link to="/dates">Date Planner</Link>
+            <Link to="/history">My History</Link>
+          </div>
+
+          <div className="footer-column">
+            <h3>Explore Heartly</h3>
+            <a href="/#features">Our Features</a>
+            <Link to="/letters">Create a Letter</Link>
+            <Link to="/dates">Plan an Experience</Link>
+          </div>
+
+          <div className="footer-column footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>Have a question or suggestion?</p>
+
+            <a href="mailto:menichdav@gmail.com">
+              ✉ menichdav@gmail.com
+            </a>
+
+            <a
+              href="https://github.com/menna263"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+
+        </div>
+
+        <div className="footer-bottom">
+          <p>© 2026 Heartly. All rights reserved.</p>
+          <p>Made with care ♥</p>
+        </div>
+
+      </footer>
     </div>
   )
 }
